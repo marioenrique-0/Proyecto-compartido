@@ -10,8 +10,7 @@ if "pantalla_actual" not in st.session_state:
     st.session_state.pantalla_actual = "menu"
 def cargar_tabla_tipos() -> dict:
     with open(TABLA_TIPOS, "r", encoding="utf-8") as f:
-        tabla_tipos = json.load(f)
-        return tabla_tipos
+        return json.load(f)
 
 class Pokemon:
     def __init__(self, nombre: str, numero: int, descripcion: str, tipos: list[str], hp: int, ataque: int, defensa: int, velocidad: int, sprite: str, ataques: dict) -> None:
@@ -26,23 +25,23 @@ class Pokemon:
         self.sprite = sprite
         self.ataques = ataques
         
-    def mostrar_info(self):
+    def mostrar_info(self)->None:
         st.header(f"{self.nombre.upper()} - #{self.numero}")
         try:
             st.image(self.sprite, width=200)
         except:
             st.warning("Imagen no encontrada.")
         #mostrar datos del pokemon
-        st.write(f"**Tipos:** {', '.join(self.tipos)}")
+        st.write(f"**TIPOS:** {', '.join(self.tipos)}")
         col1, col2 = st.columns(2)
         col1.write(f"**HP:** {self.hp}")
-        col1.write(f"**Ataque:** {self.ataque}")
-        col2.write(f"**Defensa:** {self.defensa}")
-        col2.write(f"**Velocidad:** {self.velocidad}")
+        col1.write(f"**ATAQUE:** {self.ataque}")
+        col2.write(f"**DEFENSA:** {self.defensa}")
+        col2.write(f"**VELOCIDAD:** {self.velocidad}")
         #mostrar ataques del pokemon
-        st.write("**Ataques:**")
+        st.write("**ATAQUES:**")
         for nombre_ataque, info in self.ataques.items():
-            st.write(f"- **{nombre_ataque}**: {info['tipo']} | Potencia: {info['potencia']} | Precisión: {info['precision']}")
+            st.write(f"- **{nombre_ataque}**: {info['tipo']} | POTENCIA: {info['potencia']} | PRECISIÓN: {info['precision']}")
 
     @classmethod
     # NOTA: equipo_excluido ahora es un diccionario (dict)
